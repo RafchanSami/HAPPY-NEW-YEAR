@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year 2026</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #0a0a0a, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4em;
+      color: #00f6ff;
+      text-shadow:
+        0 0 5px #00f6ff,
+        0 0 10px #00f6ff,
+        0 0 20px #00f6ff,
+        0 0 40px #0ff,
+        0 0 80px #0ff;
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 0 5px #00f6ff,
+          0 0 10px #00f6ff,
+          0 0 20px #00f6ff,
+          0 0 40px #0ff,
+          0 0 80px #0ff;
+      }
+      to {
+        text-shadow:
+          0 0 10px #00f6ff,
+          0 0 20px #00f6ff,
+          0 0 30px #0ff,
+          0 0 50px #0ff,
+          0 0 100px #0ff;
+      }
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>HAPPY NEW YEAR 2026</h1>
+  <canvas id="fireworks"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    const canvas = document.getElementById('fireworks');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const confettiInstance = confetti.create(canvas, { resize: true, useWorker: true });
+
+    function launchFirework() {
+      confettiInstance({
+        particleCount: 100,
+        startVelocity: 40,
+        spread: 360,
+        gravity: 1.5,
+        origin: { x: Math.random(), y: Math.random() * 0.5 },
+        colors: ['#00f6ff', '#0ff', '#ff0', '#f0f', '#f00']
+      });
+    }
+
+    setInterval(launchFirework, 800);
+  </script>
+</body>
+</html>
